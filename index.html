@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBiz Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+    <div class="login-box">
+        <h1>SmartBiz</h1>
+        <p>Simple Business Management Dashboard</p>
+        <input class="input" id="username" placeholder="Username">
+        <input class="input" id="password" type="password" placeholder="Password">
+        <button class="login-btn" onclick="login()">Login</button>
+        <div class="demo">Demo login: enter any username and password</div>
+    </div>
+</div>
+
+<div class="app" id="app">
+    <aside class="sidebar">
+        <div class="logo">📊 SmartBiz</div>
+        <div class="nav">
+            <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+            <button onclick="showPage('products',this)">📦 Products</button>
+            <button onclick="showPage('orders',this)">🛒 Orders</button>
+            <button onclick="showPage('analytics',this)">📈 Analytics</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="top">
+            <h2 id="pageTitle">Dashboard</h2>
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <div class="cards">
+                <div class="card"><small>Customers</small><h3 id="customerCount">125</h3></div>
+                <div class="card"><small>Products</small><h3 id="productCount">35</h3></div>
+                <div class="card"><small>Orders</small><h3 id="orderCount">75</h3></div>
+                <div class="card"><small>Total Revenue</small><h3>₱25,300</h3></div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <h3>Sales Overview</h3>
+                    <div class="bars">
+                        <div class="bar" style="height:45%"></div>
+                        <div class="bar" style="height:62%"></div>
+                        <div class="bar" style="height:78%"></div>
+                        <div class="bar" style="height:55%"></div>
+                        <div class="bar" style="height:90%"></div>
+                        <div class="bar" style="height:68%"></div>
+                        <div class="bar" style="height:50%"></div>
+                    </div>
+                    <div class="labels">
+                        <span>Mon</span><span>Tue</span><span>Wed</span>
+                        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Orders</h3>
+                    <table>
+                        <tr><th>ID</th><th>Status</th><th>Amount</th></tr>
+                        <tr><td>#1001</td><td><span class="status">Delivered</span></td><td>₱1,499</td></tr>
+                        <tr><td>#1002</td><td>Processing</td><td>₱899</td></tr>
+                        <tr><td>#1003</td><td><span class="status">Delivered</span></td><td>₱799</td></tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products" class="page">
+            <div class="panel">
+                <h3>Products & Inventory</h3>
+
+                <div class="form-row">
+                    <div>
+                        <label style="display:block;font-size:13px;margin-bottom:5px;color:#555">Product Name</label>
+                        <input class="input" id="pname" placeholder="e.g. Notebook">
+                    </div>
+
+                    <div>
+                        <label style="display:block;font-size:13px;margin-bottom:5px;color:#555">Price (₱)</label>
+                        <input class="input" id="pprice" type="number" min="0" step="0.01" placeholder="e.g. 50">
+                    </div>
+
+                    <div>
+                        <label style="display:block;font-size:13px;margin-bottom:5px;color:#555">Stock</label>
+                        <input class="input" id="pstock" type="number" min="0" placeholder="e.g. 40">
+                    </div>
+                </div>
+
+                <button class="add-btn" onclick="addProduct()">+ Add Product</button>
+                <br><br>
+
+                <table id="productTable">
+                    <thead>
+                        <tr><th>Product</th><th>Price</th><th>Stock</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="productRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ORDERS -->
+        <section id="orders" class="page">
+            <div class="panel">
+                <h3>Customer Orders</h3>
+                <table>
+                    <tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Status</th><th>Amount</th></tr>
+                    <tr><td>#1001</td><td>Maria</td><td>Notebook</td><td><span class="status">Delivered</span></td><td>₱500</td></tr>
+                    <tr><td>#1002</td><td>John</td><td>Ballpen</td><td>Processing</td><td>₱300</td></tr>
+                    <tr><td>#1003</td><td>Anna</td><td>Notebook</td><td><span class="status">Delivered</span></td><td>₱750</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="page">
+            <div class="cards">
+                <div class="card"><small>Monthly Sales</small><h3>₱12,500</h3></div>
+                <div class="card"><small>Growth</small><h3>18%</h3></div>
+                <div class="card"><small>Best Product</small><h3>Notebook</h3></div>
+                <div class="card"><small>Average Order</small><h3>₱337</h3></div>
+            </div>
+
+            <div class="panel" style="margin-top:20px">
+                <h3>Business Summary</h3>
+                <p>This page helps the business owner understand sales performance and identify products that are selling well.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

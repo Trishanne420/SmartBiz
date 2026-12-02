@@ -1,0 +1,281 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #222;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #172554, #2563eb);
+}
+
+.login-box {
+    background: white;
+    width: 360px;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px #0003;
+}
+
+.login-box h1 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #172554;
+}
+
+.login-box p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.demo {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 14px;
+}
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    width: 220px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 0 10px 28px;
+}
+
+.nav button {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin: 5px 0;
+    text-align: left;
+    background: transparent;
+    color: #dbeafe;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 220px;
+    padding: 28px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.top h2 {
+    font-size: 27px;
+}
+
+.logout {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #0000000d;
+}
+
+.card small {
+    color: #777;
+}
+
+.card h3 {
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.panel h3 {
+    margin-bottom: 18px;
+}
+
+.bars {
+    height: 190px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    border-bottom: 1px solid #ddd;
+}
+
+.bar {
+    width: 28px;
+    background: #3b82f6;
+    border-radius: 5px 5px 0 0;
+}
+
+.labels {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 8px;
+    color: #777;
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+
+.status {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.add-btn {
+    background: #2563eb;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .nav {
+        display: flex;
+        overflow: auto;
+    }
+
+    .nav button {
+        min-width: 120px;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .top h2 {
+        font-size: 22px;
+    }
+}
